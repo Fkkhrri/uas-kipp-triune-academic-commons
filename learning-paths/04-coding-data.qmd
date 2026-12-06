@@ -4,7 +4,7 @@ title: "Alur Belajar — AI for Coding & Data Analysis"
 
 # AI for Coding & Data Analysis
 
-**Durasi:** 2,5–3 jam (mandiri + praktikum notebook) · **Tingkat:** Pemula–Menengah · **Status:** DRAFT
+**Durasi:** Total ±4–4,5 jam (Jalur Tim 07: 2,5–3 jam + Jalur Lanjutan Tim 08: ±1,5 jam, mandiri + praktikum notebook) · **Tingkat:** Pemula–Menengah · **Status:** DRAFT
 
 ## Sasaran kompetensi
 
@@ -83,5 +83,6 @@ Penilaian oleh rekan: pertukarkan notebook dengan pasangan, jalankan ulang tanpa
 
 ## Bukti penggunaan
 
-- **Pengujian Internal Tim 07:** Seluruh aset data, notebook (8 sel kode), 2 visualisasi PNG, dan 4 artefak Tim 07 telah diuji konsistensinya dan tervalidasi secara lokal terhadap skrip kualitas repositori.
-- **Peer Review & Uji Pengguna Lintas Tim:** Menunggu catatan integrasi dan peer review dari **Tim 08** serta penguji mahasiswa di luar Tim 07–08 pada Pull Request Tema 04 sebelum status dinaikkan ke `reviewed`.
+- **Pengujian Internal Tim 07:** Seluruh aset data, notebook (8 sel kode), 2 visualisasi PNG, dan 4 artefak Tim 07 telah diuji konsistensinya dan tervalidasi secara lokal terhadap skrip kualitas repositori (`check_artifacts.py` dan `check_portal.py` lulus).
+- **Peer Review Lintas Tim (PR `#16`, `2026-12-06`):** Disetujui (**Approve**) oleh dua reviewer **Tim 08** — **Ariya Nanda Harimawan (`18225089`, `@SG22Ariya`)** dan **Tio Christian Doly Silitonga (`18225057`, `@YooFromLV`)**. Menindaklanjuti saran Ariya Nanda Harimawan, estimasi durasi di bagian atas telah diselaraskan untuk menampilkan total waktu gabungan (`±4–4,5 jam`: `2,5–3 jam` jalur Tim 07 + `±1,5 jam` jalur lanjutan Tim 08).
+- **Uji Pengguna Eksternal:** Menunggu pencatatan bukti *user test* dari minimal 2 pengguna di luar Tim 07–08 sebelum status dinaikkan ke `reviewed`.

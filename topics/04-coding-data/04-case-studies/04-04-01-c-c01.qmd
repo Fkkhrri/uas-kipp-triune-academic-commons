@@ -58,7 +58,7 @@ Studi kasus ini mengintegrasikan seluruh rangkaian aset Tim 07 dan menyediakan t
 - **Notebook Eksekusi Nyata:** [`notebooks/04_02_01_analisis_verifikasi_akademik.ipynb`](../../../notebooks/04_02_01_analisis_verifikasi_akademik.ipynb)
 - **Visualisasi Terverifikasi:** [`visuals/04_02_01_validasi_ipk.png`](../../../visuals/04_02_01_validasi_ipk.png) dan [`visuals/04_04_01_korelasi_akademik.png`](../../../visuals/04_04_01_korelasi_akademik.png)
 - **Alur Belajar Tema 04:** [`learning-paths/04-coding-data.qmd`](../../../learning-paths/04-coding-data.qmd)
-- **Artefak Mitra Tim 08 (untuk integrasi):** `04.01.02 (K-C02)`, `04.02.02 (S-C02)`, dan `04.03.02 (P-C02)`.
+- **Artefak Mitra Tim 08 (terintegrasi):** [`04.01.02 (K-C02)`](../01-knowledge/04-01-02-k-c02.qmd), [`04.02.02 (S-C02)`](../02-skills/04-02-02-s-c02.qmd), dan [`04.03.02 (P-C02)`](../03-ai-prompts/04-03-02-p-c02.qmd).
 
 ## Alternatif dan keputusan
 
@@ -197,9 +197,12 @@ Prompt [`04.03.02 (P-C02)`](../03-ai-prompts/04-03-02-p-c02.qmd) dipakai untuk m
 
 ## Peer review, uji pengguna, dan refleksi
 
-- **Reviewer dari tim lain:** Menunggu review silang dari **Tim 08** (`Eka Suci Ramadhani` & `Muhammad Faisal Ramadhan`, mitra kolaborasi & review sesuai `governance/team-roster.csv`) serta reviewer eksternal lintas tema saat PR diajukan.
-- **Bukti uji:** Seluruh angka dan grafik telah terverifikasi terhadap eksekusi aktual [`notebooks/04_02_01_analisis_verifikasi_akademik.ipynb`](../../../notebooks/04_02_01_analisis_verifikasi_akademik.ipynb). Catatan uji pengguna eksternal akan ditambahkan setelah sesi *user test*.
-- **Temuan dan revisi:** Pemisahan bagian Tim 07 dan "Ruang Integrasi Kontribusi Tim 08" dirancang sejak awal untuk mencegah *merge conflict* saat kolaborasi di repositori Git.
-- **Tautan PR/Issue:** Akan dicantumkan setelah Pull Request dibuka secara manual oleh koordinator Tim 07 dan Tim 08.
+- **Reviewer dari tim lain:** **Ariya Nanda Harimawan (`18225089`, `@SG22Ariya`)** dan **Tio Christian Doly Silitonga (`18225057`, `@YooFromLV`)** — **Tim 08** (tanggal `2026-12-06`, keputusan keduanya: **Approve**).
+- **Bukti uji:** Seluruh angka dan grafik telah terverifikasi terhadap eksekusi aktual [`notebooks/04_02_01_analisis_verifikasi_akademik.ipynb`](../../../notebooks/04_02_01_analisis_verifikasi_akademik.ipynb), serta divalidasi silang dengan hasil hitung ulang independen Tim 08 (`r = 0.727`, SHA-256 `6270a9d9…e66ffbf`). Catatan uji pengguna eksternal di luar Tim 07–08 akan dilengkapi pada tahap *user test*.
+- **Temuan dan revisi:**
+  1. Pemisahan bagian Tim 07 dan "Ruang Integrasi Kontribusi Tim 08" mencegah *merge conflict* saat kolaborasi di Git.
+  2. Menindaklanjuti saran **Ariya Nanda Harimawan (`18225089`)**, estimasi durasi pada `learning-paths/04-coding-data.qmd` diselaraskan menjadi total `±4–4,5 jam` (`2,5–3 jam` Jalur Tim 07 + `±1,5 jam` Jalur Lanjutan Tim 08).
+  3. Menindaklanjuti saran **Tio Christian Doly Silitonga (`18225057`)**, seluruh tautan relatif ke artefak Tim 08 termasuk [`../03-ai-prompts/04-03-02-p-c02.qmd`](../03-ai-prompts/04-03-02-p-c02.qmd) pada bagian *Artefak yang digunakan* dan *Ruang Integrasi Tim 08* telah diverifikasi valid menuju berkas resmi pada `ARTIFACT_REGISTER.csv`.
+- **Tautan PR/Issue:** [Pull Request `#16`](https://github.com/azral1962/kipp-triune-academic-commons/pull/16)
 
-> **Status DRAFT:** Bagian fondasi Tim 07 pada studi kasus kolaboratif ini telah lengkap dan terverifikasi secara internal; menunggu integrasi bagian Tim 08, peer review lintas tim, dan catatan uji pengguna sebelum dinaikkan menjadi `reviewed`.
+> **Status DRAFT:** Bagian kolaboratif Tim 07 dan Tim 08 telah lengkap, direview (Approve) oleh Tim 08, dan revisinya ditindaklanjuti; status akan dinaikkan ke `reviewed` bersama pembaruan `ARTIFACT_REGISTER.csv` setelah uji pengguna eksternal dan persetujuan koordinator.
