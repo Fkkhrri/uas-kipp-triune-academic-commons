@@ -82,7 +82,7 @@ Tabel berikut merangkum hasil audit nyata atas [`datasets/04_akademik_survei_kot
 |---|---:|---:|---:|---|
 | Jumlah baris total | 150 | 98 | **142** | Putaran 1 membuang 44 mahasiswa unik secara keliru; Putaran 2 menyelamatkan 100% entitas unik. |
 | Tipe data kolom `IPK` | `str` (`object`) | `float64` (21 koma jadi `NaN`) | **`float64`** | Standardisasi `,` ke `.` mencegah hilangnya 21 baris IPK valid. |
-| Duplikat berbasis `NIM` | 8 (5 *exact*, 3 *near*) | 0 (terbuang ikut `dropna`) | **0** | Deduplikasi eksplisit `subset=["NIM"]` menghapus 8 duplikat secara terkendali. |
+| Duplikat berbasis `NIM` | 8 (5 *exact*, 3 *near*) | 0 (5 *exact* via `drop_duplicates()`, 3 *near* ikut terbuang `dropna`) | **0** | Deduplikasi eksplisit `subset=["NIM"]` menghapus 8 duplikat secara terkendali. |
 | Total sel kosong (`NaN`) | 26 | 0 | **0** | Imputasi median mengisi sel kosong & karantina tanpa menghapus baris. |
 | Anomali `IPK` di luar `[0.00, 4.00]` | 4 (`4.45`, `4.32`, `4.78`, `-0.45`) | 4 (lolos semua!) | **0** | Seluruh nilai mustahil dikarantina dan dijamin oleh `assert`. |
 | Anomali `Kehadiran_Persen` di luar `[0, 100]` | 4 (`115.0`, `108.5`, `122.0`, `-12.0`) | 4 (lolos semua!) | **0** | Anomali persentase tidak lagi mendistorsi sebaran kehadiran. |
@@ -109,12 +109,13 @@ Seorang rekan menulis kode:
 df["IPK"] = pd.to_numeric(df["IPK"], errors="coerce")
 df = df.dropna()
 ```
-Ketika dijalankan pada `04_akademik_survei_kotor.csv`, jumlah baris menyusut drastis dari 150 menjadi 98. Jelaskan **akar penyebab teknisnya** dan tunjukkan **urutan perbaikan kode** yang tepat!
+Ketika dijalankan pada `04_akademik_survei_kotor.csv`, jumlah baris menyusut drastis dari 150 menjadi 103. Jelaskan **akar penyebab teknisnya** dan tunjukkan **urutan perbaikan kode** yang tepat!
 
 <details>
 <summary><strong>Kunci jawaban & indikator benar (Soal 1)</strong></summary>
 
 - **Akar penyebab:** Kolom `IPK` memiliki 21 baris berformat desimal koma (misalnya `"3,07"`, `"2,71"`). Fungsi `pd.to_numeric(..., errors="coerce")` hanya mengenali titik `.` sebagai pemisah desimal sehingga mengubah seluruh 21 baris koma yang valid menjadi `NaN`. Perintah `dropna()` kemudian menghapus seluruh baris tersebut bersama baris yang memiliki kekosongan di kolom lain.
+- **Mengapa 103, bukan 98:** Dari 103 baris yang tersisa, hanya 98 yang merupakan `NIM` unik. Lima baris lainnya adalah duplikat *exact* yang lolos karena `dropna()` hanya membuang baris ber-`NaN`, bukan baris kembar. Angka 98 pada tabel Putaran 1 baru tercapai setelah deduplikasi, sehingga kode ini sekaligus menunjukkan bahwa `dropna()` tidak menggantikan `drop_duplicates(subset=["NIM"])`.
 - **Perbaikan:** Lakukan standardisasi string terlebih dahulu (`df["IPK"].astype(str).str.strip().str.replace(",", ".", regex=False)`), lalu konversi numerik, deduplikasi berbasis `NIM`, validasi domain, dan imputasi median (atau keputusan penanganan `NaN` yang terdokumentasi).
 - **Indikator benar:** Menyebutkan dampak `errors="coerce"` pada tanda koma `,` dan urutan standardisasi *sebelum* konversi tipe.
 </details>
